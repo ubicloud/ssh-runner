@@ -14,7 +14,7 @@ Add the following step to your workflow as the first step:
 
 ```yaml
 - name: Setup SSH access
-  uses: ubicloud/ssh-runner@v1
+  uses: ubicloud/ssh-runner@v2
   with:
     public-ssh-key: ${{ secrets.SSH_PUBLIC_KEY }}
     wait-minutes: 30  # Optional, default is 10 minutes
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@v4
       
       - name: Setup SSH access
-        uses: ubicloud/ssh-runner@v1
+        uses: ubicloud/ssh-runner@v2
         with:
           public-ssh-key: ${{ secrets.SSH_PUBLIC_KEY }}
           wait-minutes: 30
@@ -76,7 +76,7 @@ You can set up SSH access only for failed jobs.
 ```yaml
       - name: Setup SSH access
         if: ${{ failure() }}
-        uses: ubicloud/ssh-runner@v1
+        uses: ubicloud/ssh-runner@v2
         with:
           public-ssh-key: ${{ secrets.SSH_PUBLIC_KEY }}
           wait-minutes: 30

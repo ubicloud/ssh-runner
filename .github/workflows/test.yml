@@ -6,7 +6,7 @@ jobs:
   test:
     runs-on: ubicloud
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Generate public ssh key
         id: generate-key
@@ -21,7 +21,7 @@ jobs:
 
       - name: Setup SSH access
         id: ssh
-        uses: ubicloud/ssh-runner@v1
+        uses: ./
         with:
           public-ssh-key: "${{ steps.generate-key.outputs.public_key }}"
           wait-minutes: 1
